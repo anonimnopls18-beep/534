@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Діскач</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      transform: translateY(50px);
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 0;
+    }
+
+    .active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+      position: relative;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      max-width: 600px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      text-align: left;
+      display: inline-block;
+      font-size: 1.1em;
+      margin: 15px 0;
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(45deg, #ff9800, #ff5722);
+      color: #fff;
+      padding: 15px 25px;
+      font-size: 1.1em;
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      margin: 10px;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6em;
+      }
+      p {
+        font-size: 1em;
+      }
+      .button {
+        font-size: 1em;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Початкова сторінка -->
+  <section id="home" class="active">
+    <div class="container">
+      <h1>🎉 У Першій школі буде дискотека!</h1>
+      <p>Запрошуємо всіх! Приблизна дата: <b>10 жовтня</b></p>
+      <a href="#" class="button" onclick="showMenu()">Запропонувати пісні</a>
+    </div>
+  </section>
+
+  <!-- Меню з інфо -->
+  <section id="menu" class="hidden">
+    <div class="container">
+      <h1>Як запропонувати пісню 🎶</h1>
+      <p>Щоб запропонувати пісню для дискотеки, напиши у Telegram:</p>
+      <a href="https://t.me/mr_sherlok" target="_blank" class="button">✉ @mr_sherlok</a>
+      
+      <p><b>Критерії пісень:</b></p>
+      <ul>
+        <li>Без матів(по можливості)</li>
+        <li>Українською мовою</li>
+      </ul>
+
+      <p><b>писати зразу з піснею</b> відповідаємо в режимі черги </p>
+      <a href="#" class="button" onclick="showHome()">⬅ Назад</a>
+    </div>
+  </section>
+
+  <script>
+    function showMenu() {
+      document.getElementById("home").classList.remove("active");
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("menu").classList.remove("hidden");
+      document.getElementById("menu").classList.add("active");
+    }
+
+    function showHome() {
+      document.getElementById("menu").classList.remove("active");
+      document.getElementById("menu").classList.add("hidden");
+      document.getElementById("home").classList.remove("hidden");
+      document.getElementById("home").classList.add("active");
+    }
+  </script>
+</body>
+</html>
